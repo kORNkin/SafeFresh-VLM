@@ -1,0 +1,17 @@
+# Raw dataset (~3.5 GB, CC BY 4.0; do not redistribute images in the repo)
+dataset/
+
+# Cached features and bulky outputs
+outputs/features/
+outputs/misses/
+
+# Environment
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+context/
