@@ -1,5 +1,7 @@
 # Raw dataset (~3.5 GB, CC BY 4.0; do not redistribute images in the repo)
 dataset/
+bdd69gyhv8-1.zip
+bdd69gyhv8-1/
 
 # Cached features and bulky outputs
 outputs/features/
