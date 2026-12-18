@@ -36,7 +36,7 @@ FRESHNESS = ["Fresh", "Rotten"]
 EXPECTED_FOLDERS = sorted(f + fr for f in FRESHNESS for fr in FRUITS)
 PILOT = ["FreshApple", "RottenApple", "FreshBanana", "RottenBanana"]
 EXPECTED_PER_FOLDER = 200
-# Counts recorded on 13 Dec 2026 from the archive listing (PLAN.md).
+# Counts recorded on 13 Dec 2026 from the archive listing.
 EXPECTED_AUG = {"FreshApple": 734, "RottenApple": 738,
                 "FreshBanana": 740, "RottenBanana": 736}
 

@@ -349,7 +349,7 @@ How to say it in the Status Report, in one sentence:
 | C grid | Extended to 1000 after the first run chose the edge (validation only) | [04_train_eval.py:56](scripts/04_train_eval.py#L56) |
 | Threshold rule | See section 5.3 | docstring of `04_train_eval.py` |
 
-**One change from what I proposed before you left.** I had proposed: "the highest threshold where validation rotten recall stays at or above 95%". While implementing it I saw a flaw: if recall at 0.5 is already 100%, that rule pushes the threshold *above* 0.5, which can increase missed rotten fruit, the opposite of the plan's intent. I replaced it with the rule in section 5.3, which matches PLAN.md Phase 3 ("reduce rotten-predicted-fresh misses on validation while keeping validation accuracy acceptable"). This was decided before any test prediction existed.
+**One change from what I proposed before you left.** I had proposed: "the highest threshold where validation rotten recall stays at or above 95%". While implementing it I saw a flaw: if recall at 0.5 is already 100%, that rule pushes the threshold *above* 0.5, which can increase missed rotten fruit, the opposite of the plan's intent. I replaced it with the rule in section 5.3, which matches the project plan for this phase ("reduce rotten-predicted-fresh misses on validation while keeping validation accuracy acceptable"). This was decided before any test prediction existed.
 
 ### What you need to do
 
@@ -358,8 +358,8 @@ How to say it in the Status Report, in one sentence:
    - **(a) Keep this run as the result**, with the leakage limitation and the sensitivity check, as written now. This is honest and simple. Recommended for the Status Report.
    - **(b) Also run a stricter grouping** (for example, also link photos whose feature cosine is above a set value) as a clearly labelled second analysis. It would reuse the test set, so it must be reported next to run (a), never instead of it.
 3. **Review [RESULTS.md](RESULTS.md)**, especially the descriptions of the two misses. Open the photos yourself and correct my wording if you see something different.
-4. **Write the Notion Status Report** (PLAN.md section 8). RESULTS.md has everything for the "Results" and "Limitations" parts.
-5. **Commit.** Your "Inspect dataset" commit covers step 1. Nothing from 17 December has been committed. When ready, commit the scripts, the `splits/` files, `outputs/*.json`, `outputs/predictions.csv`, `outputs/confusion_matrix.png`, RESULTS.md, DATASET.md, GUIDE.md, PLAN.md and .gitignore. The dataset and image folders are git-ignored.
+4. **Write the Notion Status Report.** RESULTS.md has everything for the "Results" and "Limitations" parts.
+5. **Commit.** Done on 18 December ("Add scripts and training result"). The project plan is kept locally and is not part of the repository. The dataset and image folders are git-ignored.
 
 ---
 

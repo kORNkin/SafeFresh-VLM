@@ -60,7 +60,7 @@ Originals, used (checked 16 December 2026 on the extracted files):
 | RottenBanana | 200 |
 | **Total** | **800** |
 
-Augmented copies, excluded. These counts were recorded on 13 December 2026 from the archive listing, as noted in `PLAN.md`. `Augmented Image.zip` has not been extracted since then, so they have not been re-checked:
+Augmented copies, excluded. These counts were first recorded on 13 December 2026 from the archive listing and re-checked on 16 December 2026 by reading the listing of `Augmented Image.zip` without extracting it:
 
 | Class | Images |
 |-------|--------|
