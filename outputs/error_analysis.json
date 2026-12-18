@@ -1,0 +1,146 @@
+{
+  "threshold": 0.42,
+  "test_errors": [
+    {
+      "image_id": "RottenBanana_115",
+      "kind": "rotten_predicted_fresh",
+      "fruit": "banana",
+      "p_rotten": 0.006385,
+      "original_size": "3120x4160",
+      "copy": "outputs/misses/RottenBanana_115.jpg"
+    },
+    {
+      "image_id": "RottenBanana_032",
+      "kind": "rotten_predicted_fresh",
+      "fruit": "banana",
+      "p_rotten": 0.218138,
+      "original_size": "3294x2386",
+      "copy": "outputs/misses/RottenBanana_032.jpg"
+    }
+  ],
+  "least_confident_correct": [
+    {
+      "image_id": "RottenApple_080",
+      "true_label": "rotten",
+      "p_rotten": 0.7746
+    },
+    {
+      "image_id": "RottenApple_082",
+      "true_label": "rotten",
+      "p_rotten": 0.816157
+    },
+    {
+      "image_id": "FreshBanana_133",
+      "true_label": "fresh",
+      "p_rotten": 0.017903
+    },
+    {
+      "image_id": "RottenBanana_031",
+      "true_label": "rotten",
+      "p_rotten": 0.833097
+    },
+    {
+      "image_id": "FreshBanana_013",
+      "true_label": "fresh",
+      "p_rotten": 0.004837
+    }
+  ],
+  "leak_audit": {
+    "method": "cosine similarity of frozen ResNet-50 features, each test image vs its most similar train image",
+    "test_nearest_train_cosine_quantiles": {
+      "p50": 0.910575270652771,
+      "p90": 0.9754613637924194,
+      "p99": 0.9925623536109924
+    },
+    "test_nearest_train_cosine_max": 0.9932360053062439,
+    "train_nearest_train_cosine_quantiles": {
+      "p50": 0.9167982935905457,
+      "p90": 0.9720615744590759,
+      "p99": 0.9919415712356567
+    },
+    "top_pairs": [
+      {
+        "test": "FreshBanana_022",
+        "train": "FreshBanana_025",
+        "cosine": 0.9932360053062439
+      },
+      {
+        "test": "FreshBanana_031",
+        "train": "FreshBanana_027",
+        "cosine": 0.9926095604896545
+      },
+      {
+        "test": "FreshBanana_021",
+        "train": "FreshBanana_029",
+        "cosine": 0.9923611879348755
+      },
+      {
+        "test": "FreshBanana_028",
+        "train": "FreshBanana_030",
+        "cosine": 0.9906841516494751
+      },
+      {
+        "test": "FreshBanana_026",
+        "train": "FreshBanana_029",
+        "cosine": 0.9903451204299927
+      },
+      {
+        "test": "FreshBanana_019",
+        "train": "FreshBanana_029",
+        "cosine": 0.9869201183319092
+      },
+      {
+        "test": "FreshBanana_154",
+        "train": "FreshBanana_174",
+        "cosine": 0.9865748286247253
+      },
+      {
+        "test": "FreshBanana_179",
+        "train": "FreshBanana_177",
+        "cosine": 0.9855663776397705
+      }
+    ],
+    "errors_nearest_train": [
+      {
+        "test": "RottenBanana_032",
+        "train": "RottenBanana_200",
+        "cosine": 0.9514063596725464
+      },
+      {
+        "test": "RottenBanana_115",
+        "train": "RottenBanana_116",
+        "cosine": 0.6907527446746826
+      }
+    ],
+    "sheet": "outputs/leak_audit/top_test_train_pairs.jpg",
+    "sensitivity_without_near_twins": [
+      {
+        "nearest_train_cosine_below": 0.97,
+        "n": 104,
+        "n_rotten": 60,
+        "errors": 2,
+        "rotten_predicted_fresh": 2,
+        "n_removed": 16,
+        "accuracy": 0.9807692307692307
+      },
+      {
+        "nearest_train_cosine_below": 0.95,
+        "n": 86,
+        "n_rotten": 57,
+        "errors": 1,
+        "rotten_predicted_fresh": 1,
+        "n_removed": 34,
+        "accuracy": 0.9883720930232558
+      },
+      {
+        "nearest_train_cosine_below": 0.9,
+        "n": 51,
+        "n_rotten": 43,
+        "errors": 1,
+        "rotten_predicted_fresh": 1,
+        "n_removed": 69,
+        "accuracy": 0.9803921568627451
+      }
+    ]
+  }
+}

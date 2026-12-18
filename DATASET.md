@@ -9,7 +9,7 @@ Link: [Dataset](https://data.mendeley.com/datasets/bdd69gyhv8/1)
 | Title | Fresh and Rotten Fruits Dataset for Machine-Based Evaluation of Fruit Quality |
 | Source | Mendeley Data, version 1 |
 | DOI | 10.17632/bdd69gyhv8.1 |
-| Licence | CC BY 4.0 (stated by the researcher; to be re-confirmed on the Mendeley page) |
+| Licence | CC BY 4.0 (re-confirmed on the Mendeley page by the researcher) |
 | Companion paper | Sultana et al., Data in Brief, vol. 44, 108552, 2022 |
 | Download date | 13 December 2026 |
 | Archive file | `bdd69gyhv8-1.zip` (outer archive, about 3.3 GB) |
@@ -111,6 +111,26 @@ From `scripts/01_inspect_archive.py`, run on 16 December 2026. Full output: `out
 - Shortcut risk: the most common FreshBanana size (1200x1600) is not among the common sizes of RottenBanana. Different cameras or resizing between classes is possible. The classifier could partly learn this. Note it for the error analysis. Do not claim it is a cause without testing.
 - Listing ID: SHA-256 of the sorted list of `<class>/<file name>\t<size in bytes>` for the 800 pilot images is `29d43ba98c97cd097a26b62c8bc8d74ea4bff4124369111a6d255c6e28315429`.
 
+## Near-duplicate grouping and splits
+
+Built by `scripts/02_build_manifest.py` on 17 December 2026. Details: `splits/manifest_summary.json`.
+
+- Method: 64-bit perceptual hash (pHash) per image. Two images of the same class are linked when their Hamming distance is at most 10. Linked images form one group, and a group always stays in one split.
+- Threshold choice (10): chosen by viewing sample pairs (`--explore`, sheets in `outputs/phash_pairs/`). Pairs at distance 8 or less were the same physical fruit in every sample viewed. At 10 the samples were mixed, roughly half the same fruit. At 12 and above they were mostly different fruit. Merging two different fruit into one group cannot cause leakage, so the looser 10 was preferred. At 12, chained groups of 28 to 36 images appeared, which would distort the 30-image validation and test sets per class.
+- Cross-class pairs: 5 cross-class pairs are at distance 10 or less. Grouping links same-class pairs only, so these are not merged.
+- Result: 687 groups, 66 with more than one image, largest 14 images.
+- Split: 70/15/15 per class, seed 42. Actual counts: 140 / 30 / 30 for each of the four classes, 560 / 120 / 120 in total.
+- Manifest SHA-256: `fb526e001fabe6f0a7e0c289c5e9fe53a7a442d1d41c48e92e2c7d48933fa5a3`. Identical across separate runs.
+
+### Known limitation: residual leakage (confirmed)
+
+pHash finds near-identical frames, not the same fruit photographed again. The leakage audit in `scripts/05_error_analysis.py` compared each test image with its most similar train image using ResNet-50 features. It found clear cases of the same physical fruit split across train and test:
+
+- Test FreshBanana_019, 021, 026 and 028 show the same pair of bananas as train FreshBanana_025, 027, 029 and 030 (cosine similarity 0.987 to 0.992).
+- Test FreshBanana_022 and train FreshBanana_025 show the same bunch (cosine 0.993).
+
+Images with consecutive numbers are often the same fruit from one photo session. Test results should be read as possibly optimistic. See `RESULTS.md` for a sensitivity check.
+
 ## How to reproduce the checks
 
 ```
@@ -126,4 +146,4 @@ Defaults point to `dataset/bdd69gyhv8-1/original/Original Image` and `dataset/bd
 - [x] File-name prefix equals folder name for all 800 pilot originals, numbers 1 to 200 with no gaps or duplicates.
 - [x] All 800 images open; no exact duplicates.
 - [x] Augmented counts re-checked by reading the zip listing: 734 / 738 / 740 / 736, matching the earlier record.
-- [ ] Licence re-confirmed on the Mendeley page (needs the researcher).
+- [x] Licence re-confirmed on the Mendeley page.

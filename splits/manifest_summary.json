@@ -1,0 +1,366 @@
+{
+  "seed": 42,
+  "phash": "imagehash.phash, 64 bits, image opened at <=512 px with EXIF rotation applied",
+  "threshold_hamming": 10,
+  "grouping": "same-class pairs with distance <= threshold, connected components",
+  "split_fractions": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "split_method": "per class, groups shuffled with numpy.random.default_rng(seed), each assigned to the split furthest below its target",
+  "n_images": 800,
+  "n_groups": 687,
+  "n_multi_image_groups": 66,
+  "group_size_counts": {
+    "1": 621,
+    "2": 50,
+    "3": 5,
+    "4": 4,
+    "5": 4,
+    "6": 1,
+    "8": 1,
+    "14": 1
+  },
+  "multi_image_groups": {
+    "FreshApple_g002": [
+      "FreshApple_002",
+      "FreshApple_003",
+      "FreshApple_012",
+      "FreshApple_014",
+      "FreshApple_022",
+      "FreshApple_096",
+      "FreshApple_099",
+      "FreshApple_101",
+      "FreshApple_102",
+      "FreshApple_105",
+      "FreshApple_112",
+      "FreshApple_113",
+      "FreshApple_116",
+      "FreshApple_117"
+    ],
+    "FreshApple_g110": [
+      "FreshApple_133",
+      "FreshApple_159",
+      "FreshApple_166",
+      "FreshApple_168",
+      "FreshApple_169",
+      "FreshApple_179",
+      "FreshApple_180",
+      "FreshApple_186"
+    ],
+    "RottenBanana_g071": [
+      "RottenBanana_075",
+      "RottenBanana_087",
+      "RottenBanana_118",
+      "RottenBanana_134",
+      "RottenBanana_138",
+      "RottenBanana_178"
+    ],
+    "RottenBanana_g073": [
+      "RottenBanana_077",
+      "RottenBanana_080",
+      "RottenBanana_098",
+      "RottenBanana_120",
+      "RottenBanana_154"
+    ],
+    "RottenBanana_g069": [
+      "RottenBanana_073",
+      "RottenBanana_083",
+      "RottenBanana_085",
+      "RottenBanana_133",
+      "RottenBanana_176"
+    ],
+    "RottenApple_g120": [
+      "RottenApple_133",
+      "RottenApple_134",
+      "RottenApple_135",
+      "RottenApple_136",
+      "RottenApple_137"
+    ],
+    "RottenApple_g008": [
+      "RottenApple_008",
+      "RottenApple_106",
+      "RottenApple_113",
+      "RottenApple_173",
+      "RottenApple_177"
+    ],
+    "RottenBanana_g129": [
+      "RottenBanana_146",
+      "RottenBanana_162",
+      "RottenBanana_165",
+      "RottenBanana_173"
+    ],
+    "FreshApple_g004": [
+      "FreshApple_005",
+      "FreshApple_094",
+      "FreshApple_107",
+      "FreshApple_115"
+    ],
+    "FreshBanana_g035": [
+      "FreshBanana_040",
+      "FreshBanana_047",
+      "FreshBanana_051",
+      "FreshBanana_057"
+    ],
+    "FreshBanana_g019": [
+      "FreshBanana_019",
+      "FreshBanana_021",
+      "FreshBanana_026",
+      "FreshBanana_028"
+    ],
+    "FreshApple_g152": [
+      "FreshApple_189",
+      "FreshApple_194",
+      "FreshApple_195"
+    ],
+    "RottenApple_g130": [
+      "RottenApple_147",
+      "RottenApple_149",
+      "RottenApple_164"
+    ],
+    "RottenApple_g035": [
+      "RottenApple_036",
+      "RottenApple_080",
+      "RottenApple_102"
+    ],
+    "RottenBanana_g162": [
+      "RottenBanana_186",
+      "RottenBanana_190",
+      "RottenBanana_191"
+    ],
+    "FreshApple_g111": [
+      "FreshApple_134",
+      "FreshApple_135",
+      "FreshApple_136"
+    ],
+    "FreshApple_g140": [
+      "FreshApple_171",
+      "FreshApple_172"
+    ],
+    "RottenApple_g054": [
+      "RottenApple_057",
+      "RottenApple_060"
+    ],
+    "RottenApple_g063": [
+      "RottenApple_069",
+      "RottenApple_070"
+    ],
+    "RottenApple_g105": [
+      "RottenApple_116",
+      "RottenApple_117"
+    ],
+    "RottenApple_g107": [
+      "RottenApple_119",
+      "RottenApple_131"
+    ],
+    "FreshApple_g075": [
+      "FreshApple_081",
+      "FreshApple_082"
+    ],
+    "FreshApple_g061": [
+      "FreshApple_066",
+      "FreshApple_067"
+    ],
+    "RottenApple_g142": [
+      "RottenApple_160",
+      "RottenApple_184"
+    ],
+    "RottenApple_g143": [
+      "RottenApple_161",
+      "RottenApple_185"
+    ],
+    "RottenApple_g151": [
+      "RottenApple_170",
+      "RottenApple_171"
+    ],
+    "RottenApple_g164": [
+      "RottenApple_188",
+      "RottenApple_191"
+    ],
+    "RottenBanana_g003": [
+      "RottenBanana_003",
+      "RottenBanana_004"
+    ],
+    "RottenBanana_g025": [
+      "RottenBanana_026",
+      "RottenBanana_027"
+    ],
+    "RottenBanana_g028": [
+      "RottenBanana_030",
+      "RottenBanana_031"
+    ],
+    "RottenBanana_g031": [
+      "RottenBanana_034",
+      "RottenBanana_035"
+    ],
+    "FreshApple_g015": [
+      "FreshApple_018",
+      "FreshApple_092"
+    ],
+    "RottenBanana_g070": [
+      "RottenBanana_074",
+      "RottenBanana_192"
+    ],
+    "FreshApple_g014": [
+      "FreshApple_017",
+      "FreshApple_121"
+    ],
+    "FreshApple_g013": [
+      "FreshApple_016",
+      "FreshApple_095"
+    ],
+    "RottenBanana_g074": [
+      "RottenBanana_078",
+      "RottenBanana_099"
+    ],
+    "RottenBanana_g094": [
+      "RottenBanana_104",
+      "RottenBanana_115"
+    ],
+    "RottenBanana_g104": [
+      "RottenBanana_114",
+      "RottenBanana_169"
+    ],
+    "RottenBanana_g125": [
+      "RottenBanana_141",
+      "RottenBanana_142"
+    ],
+    "FreshApple_g012": [
+      "FreshApple_015",
+      "FreshApple_023"
+    ],
+    "RottenApple_g058": [
+      "RottenApple_063",
+      "RottenApple_066"
+    ],
+    "RottenApple_g036": [
+      "RottenApple_037",
+      "RottenApple_039"
+    ],
+    "FreshApple_g137": [
+      "FreshApple_164",
+      "FreshApple_170"
+    ],
+    "FreshApple_g078": [
+      "FreshApple_085",
+      "FreshApple_086"
+    ],
+    "FreshApple_g126": [
+      "FreshApple_151",
+      "FreshApple_161"
+    ],
+    "FreshBanana_g022": [
+      "FreshBanana_023",
+      "FreshBanana_027"
+    ],
+    "FreshBanana_g025": [
+      "FreshBanana_029",
+      "FreshBanana_030"
+    ],
+    "FreshApple_g125": [
+      "FreshApple_150",
+      "FreshApple_184"
+    ],
+    "FreshBanana_g037": [
+      "FreshBanana_042",
+      "FreshBanana_061"
+    ],
+    "FreshBanana_g038": [
+      "FreshBanana_043",
+      "FreshBanana_097"
+    ],
+    "FreshBanana_g041": [
+      "FreshBanana_046",
+      "FreshBanana_087"
+    ],
+    "FreshBanana_g042": [
+      "FreshBanana_048",
+      "FreshBanana_067"
+    ],
+    "FreshBanana_g046": [
+      "FreshBanana_053",
+      "FreshBanana_058"
+    ],
+    "FreshBanana_g053": [
+      "FreshBanana_063",
+      "FreshBanana_094"
+    ],
+    "FreshBanana_g061": [
+      "FreshBanana_072",
+      "FreshBanana_128"
+    ],
+    "FreshBanana_g064": [
+      "FreshBanana_075",
+      "FreshBanana_078"
+    ],
+    "FreshBanana_g067": [
+      "FreshBanana_079",
+      "FreshBanana_080"
+    ],
+    "FreshBanana_g069": [
+      "FreshBanana_082",
+      "FreshBanana_083"
+    ],
+    "FreshBanana_g079": [
+      "FreshBanana_095",
+      "FreshBanana_107"
+    ],
+    "FreshBanana_g087": [
+      "FreshBanana_104",
+      "FreshBanana_105"
+    ],
+    "FreshApple_g123": [
+      "FreshApple_148",
+      "FreshApple_175"
+    ],
+    "FreshBanana_g139": [
+      "FreshBanana_160",
+      "FreshBanana_162"
+    ],
+    "RottenApple_g007": [
+      "RottenApple_007",
+      "RottenApple_009"
+    ],
+    "RottenApple_g009": [
+      "RottenApple_010",
+      "RottenApple_062"
+    ],
+    "RottenApple_g028": [
+      "RottenApple_029",
+      "RottenApple_055"
+    ],
+    "FreshBanana_g131": [
+      "FreshBanana_151",
+      "FreshBanana_156"
+    ]
+  },
+  "per_split_totals": {
+    "train": 560,
+    "val": 120,
+    "test": 120
+  },
+  "per_class_split": {
+    "fresh_apple": {
+      "train": 140,
+      "val": 30,
+      "test": 30
+    },
+    "fresh_banana": {
+      "train": 140,
+      "val": 30,
+      "test": 30
+    },
+    "rotten_apple": {
+      "train": 140,
+      "val": 30,
+      "test": 30
+    },
+    "rotten_banana": {
+      "train": 140,
+      "val": 30,
+      "test": 30
+    }
+  },
+  "manifest_sha256": "fb526e001fabe6f0a7e0c289c5e9fe53a7a442d1d41c48e92e2c7d48933fa5a3"
+}

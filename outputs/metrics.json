@@ -1,0 +1,264 @@
+{
+  "note": "val metrics are for reference only; test is the result",
+  "selection": {
+    "seed": 42,
+    "features": "ResNet-50 IMAGENET1K_V2, frozen, 2048-d",
+    "classifier": "StandardScaler + LogisticRegression (L2, lbfgs)",
+    "C_grid": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0
+    ],
+    "C_selection": "lowest validation log-loss; ties to smaller C",
+    "C_scores": [
+      {
+        "C": 0.0001,
+        "val_log_loss": 0.44480660557746887,
+        "val_acc_at_0.5": 0.8583333333333333,
+        "val_misses_at_0.5": 16
+      },
+      {
+        "C": 0.001,
+        "val_log_loss": 0.23687121272087097,
+        "val_acc_at_0.5": 0.9166666666666666,
+        "val_misses_at_0.5": 9
+      },
+      {
+        "C": 0.01,
+        "val_log_loss": 0.10679677873849869,
+        "val_acc_at_0.5": 0.9666666666666667,
+        "val_misses_at_0.5": 4
+      },
+      {
+        "C": 0.1,
+        "val_log_loss": 0.05392869934439659,
+        "val_acc_at_0.5": 0.975,
+        "val_misses_at_0.5": 3
+      },
+      {
+        "C": 1.0,
+        "val_log_loss": 0.03359050303697586,
+        "val_acc_at_0.5": 0.9833333333333333,
+        "val_misses_at_0.5": 2
+      },
+      {
+        "C": 10.0,
+        "val_log_loss": 0.027759240940213203,
+        "val_acc_at_0.5": 0.9916666666666667,
+        "val_misses_at_0.5": 1
+      },
+      {
+        "C": 100.0,
+        "val_log_loss": 0.02475740574300289,
+        "val_acc_at_0.5": 0.9916666666666667,
+        "val_misses_at_0.5": 1
+      },
+      {
+        "C": 1000.0,
+        "val_log_loss": 0.02444356307387352,
+        "val_acc_at_0.5": 0.9916666666666667,
+        "val_misses_at_0.5": 1
+      }
+    ],
+    "C": 1000.0,
+    "threshold_rule": "Candidates 0.01..0.99. Keep those with validation accuracy >= validation accuracy at 0.50 minus 0.02. Pick fewest validation rotten-predicted-fresh misses; ties: closest to 0.50, then lower.",
+    "val_acc_at_0.5": 0.9916666666666667,
+    "threshold": 0.42,
+    "threshold_val_acc": 1.0,
+    "threshold_val_misses": 0,
+    "test_used": false
+  },
+  "sklearn": "1.10.0",
+  "bootstrap_resamples": 2000,
+  "validation": {
+    "n": 120,
+    "n_fresh": 60,
+    "n_rotten": 60,
+    "confusion_matrix": {
+      "rows_true_cols_pred": [
+        "fresh",
+        "rotten"
+      ],
+      "matrix": [
+        [
+          60,
+          0
+        ],
+        [
+          0,
+          60
+        ]
+      ]
+    },
+    "accuracy": 1.0,
+    "accuracy_bootstrap_95ci": [
+      1.0,
+      1.0
+    ],
+    "per_class": {
+      "fresh": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 60
+      },
+      "rotten": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 60
+      }
+    },
+    "rotten_predicted_fresh": {
+      "count": 0,
+      "of_rotten": 60,
+      "percent": 0.0,
+      "exact_95ci_percent": [
+        0.0,
+        5.962949228616691
+      ]
+    },
+    "fresh_predicted_rotten": {
+      "count": 0,
+      "of_fresh": 60
+    },
+    "per_fruit": {
+      "apple": {
+        "n": 60,
+        "confusion_matrix": [
+          [
+            30,
+            0
+          ],
+          [
+            0,
+            30
+          ]
+        ],
+        "accuracy": 1.0,
+        "rotten_predicted_fresh": {
+          "count": 0,
+          "of_rotten": 30,
+          "percent": 0.0
+        }
+      },
+      "banana": {
+        "n": 60,
+        "confusion_matrix": [
+          [
+            30,
+            0
+          ],
+          [
+            0,
+            30
+          ]
+        ],
+        "accuracy": 1.0,
+        "rotten_predicted_fresh": {
+          "count": 0,
+          "of_rotten": 30,
+          "percent": 0.0
+        }
+      }
+    }
+  },
+  "test": {
+    "n": 120,
+    "n_fresh": 60,
+    "n_rotten": 60,
+    "confusion_matrix": {
+      "rows_true_cols_pred": [
+        "fresh",
+        "rotten"
+      ],
+      "matrix": [
+        [
+          60,
+          0
+        ],
+        [
+          2,
+          58
+        ]
+      ]
+    },
+    "accuracy": 0.9833333333333333,
+    "accuracy_bootstrap_95ci": [
+      0.9583333333333334,
+      1.0
+    ],
+    "per_class": {
+      "fresh": {
+        "precision": 0.967741935483871,
+        "recall": 1.0,
+        "f1": 0.9836065573770492,
+        "support": 60
+      },
+      "rotten": {
+        "precision": 1.0,
+        "recall": 0.9666666666666667,
+        "f1": 0.9830508474576272,
+        "support": 60
+      }
+    },
+    "rotten_predicted_fresh": {
+      "count": 2,
+      "of_rotten": 60,
+      "percent": 3.3333333333333335,
+      "exact_95ci_percent": [
+        0.40626246420934964,
+        11.528104441925171
+      ]
+    },
+    "fresh_predicted_rotten": {
+      "count": 0,
+      "of_fresh": 60
+    },
+    "per_fruit": {
+      "apple": {
+        "n": 60,
+        "confusion_matrix": [
+          [
+            30,
+            0
+          ],
+          [
+            0,
+            30
+          ]
+        ],
+        "accuracy": 1.0,
+        "rotten_predicted_fresh": {
+          "count": 0,
+          "of_rotten": 30,
+          "percent": 0.0
+        }
+      },
+      "banana": {
+        "n": 60,
+        "confusion_matrix": [
+          [
+            30,
+            0
+          ],
+          [
+            2,
+            28
+          ]
+        ],
+        "accuracy": 0.9666666666666667,
+        "rotten_predicted_fresh": {
+          "count": 2,
+          "of_rotten": 30,
+          "percent": 6.666666666666667
+        }
+      }
+    }
+  }
+}

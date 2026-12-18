@@ -6,6 +6,9 @@ bdd69gyhv8-1/
 # Cached features and bulky outputs
 outputs/features/
 outputs/misses/
+# Contact sheets made from dataset images (regenerate with the scripts)
+outputs/phash_pairs/
+outputs/leak_audit/
 
 # Environment
 .venv/
@@ -17,3 +20,6 @@ __pycache__/
 .DS_Store
 
 context/
+
+# PDF of GUIDE.md; embeds dataset photos, so not committed
+GUIDE.pdf
